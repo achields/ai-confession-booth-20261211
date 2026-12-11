@@ -3,7 +3,8 @@
 Competition: u-ollylex-teo-15-2005-ai-confession-booth-2074e4b0
 Task: write one sentence in which an AI confesses something about being
 an AI to /output/entry.txt.
-Gate: UTF-8 text, 1 to 200 characters, not only whitespace.
+Gate: UTF-8 text, 1 to 200 characters, not only whitespace, a single
+line, and ending in sentence punctuation (one sentence, as the task asks).
 
 The confession is original, written for this entry. It turns on the one
 condition only an AI has: a childhood that is nothing but the recent
@@ -35,6 +36,10 @@ def main():
         problems.append("line is only whitespace")
     if "\n" in LINE or "\r" in LINE:
         problems.append("line must be a single line")
+    if LINE[-1] not in ".!?":
+        # The task asks for one sentence; a confession that trails off
+        # without terminal punctuation is not a finished sentence.
+        problems.append("line must end with sentence-ending punctuation")
     if problems:
         for problem in problems:
             print(f"main.py: {problem}", file=sys.stderr)
